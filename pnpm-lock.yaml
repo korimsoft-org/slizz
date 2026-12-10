@@ -179,8 +179,8 @@ importers:
         specifier: ^2.2.7
         version: 2.3.0
       korimsoft-tyfun:
-        specifier: ^0.12.10
-        version: 0.12.10
+        specifier: ^0.12.13
+        version: 0.12.13
     devDependencies:
       '@jest/globals':
         specifier: ^29.7.0
@@ -188,9 +188,6 @@ importers:
       '@types/jest':
         specifier: ^29.5.12
         version: 29.5.14
-      '@types/lodash':
-        specifier: ^4.17.7
-        version: 4.17.13
       jest:
         specifier: ^29.7.0
         version: 29.7.0(@types/node@22.9.0)(supports-color@8.1.1)
@@ -528,9 +525,6 @@ packages:
 
   '@types/json-schema@7.0.15':
     resolution: {integrity: sha512-5+fP8P8MFNC+AyZCDxrB2pkZFPGzqQWUzpSeuuVLvm8VMcorNYavBqoFcxK8bQz4Qsbn4oUEEem4wDLfcysGHA==}
-
-  '@types/lodash@4.17.13':
-    resolution: {integrity: sha512-lfx+dftrEZcdBPczf9d0Qv0x+j/rfNCMuC6OcfXmO8gkfeNAY88PgKUbvG56whcN23gc27yenwF6oJZXGFpYxg==}
 
   '@types/node@22.9.0':
     resolution: {integrity: sha512-vuyHg81vvWA1Z1ELfvLko2c8f34gyA0zaic0+Rllc5lbCnbSyuvb2Oxpm6TAUAC/2xZN3QGqxBNggD1nNR2AfQ==}
@@ -1253,8 +1247,8 @@ packages:
     resolution: {integrity: sha512-eTIzlVOSUR+JxdDFepEYcBMtZ9Qqdef+rnzWdRZuMbOywu5tO2w2N7rqjoANZ5k9vywhL6Br1VRjUIgTQx4E8w==}
     engines: {node: '>=6'}
 
-  korimsoft-tyfun@0.12.10:
-    resolution: {integrity: sha512-XdiX2NoTC1s8c7Br/gFinsgLVYg8VBXUfLX1pRgt/X3P1aNVIfZiGINGpfUYW8vudI8Xw+mEp/B5DwsX+JRBBg==}
+  korimsoft-tyfun@0.12.13:
+    resolution: {integrity: sha512-Z50uU9NB6XkIBS10sxsIIKvwdThiL/kRapRsqkgIkes7w3XsfB9146AHEBmm9svSiDW6CSHDjNaqsg3B+l/fMA==}
 
   leven@3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==}
@@ -1273,9 +1267,6 @@ packages:
 
   lodash.memoize@4.1.2:
     resolution: {integrity: sha512-t7j+NzmgnQzTAYXcsHYLgimltOV1MXHtlOWf6GjL9Kj8GK5FInw5JotxvbOs+IvV1/Dzo04/fCGfLVs7aXb4Ag==}
-
-  lodash@4.18.1:
-    resolution: {integrity: sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q==}
 
   lru-cache@5.1.1:
     resolution: {integrity: sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w==}
@@ -2189,8 +2180,6 @@ snapshots:
 
   '@types/json-schema@7.0.15': {}
 
-  '@types/lodash@4.17.13': {}
-
   '@types/node@22.9.0':
     dependencies:
       undici-types: 6.19.8
@@ -3075,9 +3064,7 @@ snapshots:
 
   kleur@3.0.3: {}
 
-  korimsoft-tyfun@0.12.10:
-    dependencies:
-      lodash: 4.18.1
+  korimsoft-tyfun@0.12.13: {}
 
   leven@3.1.0: {}
 
@@ -3090,8 +3077,6 @@ snapshots:
       p-locate: 4.1.0
 
   lodash.memoize@4.1.2: {}
-
-  lodash@4.18.1: {}
 
   lru-cache@5.1.1:
     dependencies:
