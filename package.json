@@ -41,12 +41,11 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.2.7",
-    "korimsoft-tyfun": "^0.12.10"
+    "korimsoft-tyfun": "^0.12.13"
   },
   "devDependencies": {
     "@jest/globals": "^29.7.0",
     "@types/jest": "^29.5.12",
-    "@types/lodash": "^4.17.7",
     "jest": "^29.7.0",
     "ts-jest": "^29.2.3",
     "ts-loader": "^9.5.1",
