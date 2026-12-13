@@ -1,5 +1,5 @@
 import {isNil, ObjectWithId} from 'korimsoft-tyfun';
-import {SliceState} from './sliceState';
+import {SliceState} from './sliceState.ts';
 import {PayloadAction} from '@reduxjs/toolkit';
 
 export function dataChanged<T extends ObjectWithId>(state: SliceState<T>, action: PayloadAction<T>): SliceState<T> {

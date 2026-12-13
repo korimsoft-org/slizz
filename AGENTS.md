@@ -1,6 +1,10 @@
 # slizz
 
-TypeScript helpers for Redux Toolkit, published to npm as `korimsoft-slizz`. Package manager: pnpm. Tests: `pnpm test` (Jest). Build: `pnpm run build` (webpack).
+TypeScript helpers for Redux Toolkit, published to npm as `korimsoft-slizz`. Package manager: pnpm. Tests: `pnpm test` (Jest). Type check: `pnpm run typecheck`. Build: `pnpm run build` (`tsc`: one ES module per source file in `dist/`, with `.d.ts` files next to them).
+
+The package is ES modules (`"type": "module"`) and must keep working in Node and in the browser. So relative imports end in `.ts`, naming the file even for a folder (`from './selectorFn.ts'`, `from '../src/index.ts'`): `tsc` copies import paths into `dist/`, and Node and browsers need the full file name. `rewriteRelativeImportExtensions` in `tsconfig.json` turns `.ts` into `.js` in the JavaScript output. Don't write imports without an ending, and don't add a bundler. `tsconfig.json` loads no Node types (`"types": []`), so code in `src/` can't use Node-only APIs such as `Buffer` or `node:fs`.
+
+Jest runs the tests as CommonJS. `jest.config.js` tells ts-jest to compile the TypeScript to CommonJS with Jest's types, and maps the `.js` endings ts-jest writes back to the `.ts` files. `korimsoft-tyfun` is ES modules too: `jest.esm-to-cjs.js` converts its `.js` files to CommonJS, and `transformIgnorePatterns` lets Jest run it on them. ts-jest can't do that part: it leaves `.js` files in `node_modules` unchanged.
 
 `korimsoft-tyfun` is exempt from pnpm's minimum release age (`pnpm-workspace.yaml`), so a tyfun version released minutes ago can be installed and released with slizz right away. Every other dependency still has to be at least a day old.
 

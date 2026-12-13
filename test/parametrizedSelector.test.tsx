@@ -1,5 +1,5 @@
 import {createSelector} from '@reduxjs/toolkit';
-import {aParametrizedSelectorBuilder, ResultFuncCreator, SelectorCreator, SelectorFn, SelectorFnCreator} from '../src';
+import {aParametrizedSelectorBuilder, ResultFuncCreator, SelectorCreator, SelectorFn, SelectorFnCreator} from '../src/index.ts';
 
 type Book = {
     id: string;

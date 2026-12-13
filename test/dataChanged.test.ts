@@ -1,6 +1,6 @@
-import {SliceState} from '../src';
+import {SliceState} from '../src/index.ts';
 import {ObjectMap} from 'korimsoft-tyfun';
-import {dataChanged} from '../src/dataChanged';
+import {dataChanged} from '../src/dataChanged.ts';
 import {PayloadAction} from '@reduxjs/toolkit';
 
 describe('A dataChanged reducer', () => {
