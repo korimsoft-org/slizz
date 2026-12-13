@@ -1,5 +1,5 @@
 import {createSelector, lruMemoize} from '@reduxjs/toolkit';
-import {SelectorFn} from './selectorFn';
+import {SelectorFn} from './selectorFn.ts';
 
 type AnySelectorFn = SelectorFn<never, unknown>;
 

@@ -1,5 +1,5 @@
 import {identity, Mapper} from 'korimsoft-tyfun';
-import {payloadObjectCreator} from '../src';
+import {payloadObjectCreator} from '../src/index.ts';
 
 describe('payloadObjectCreator function', () => {
         it('Should create a payload object', () => {
