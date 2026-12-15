@@ -486,6 +486,10 @@ The workflow runs the build and tests, pushes the tag `vX.Y.Z` and publishes wit
 
 The version in `package.json` on `main` is **not** updated: the git tags and npm show the released version. If a publish fails after the tag was pushed, rerun the workflow and it retries the same version.
 
+### The slizz-user skill
+
+`skill/SKILL.md` is a skill for coding agents (Claude Code and others) that tells them how to use this library. A pull request that adds, removes or changes an export also updates this file. Korimsoft's agent tooling takes the file from each release tag, so the skill always describes the released version.
+
 ---
 
 ## TypeScript
