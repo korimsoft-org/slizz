@@ -1,4 +1,4 @@
-import {Mapper} from 'korimsoft-tyfun';
+import type {Mapper} from 'korimsoft-tyfun';
 
 export type PayloadObject<TOut> = {
     payload: TOut

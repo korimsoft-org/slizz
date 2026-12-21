@@ -36,7 +36,7 @@ The package is plain ES modules (one `.js` file per source file, with type decla
 - **Node**: `import { aPayloadObject } from 'korimsoft-slizz'`, or `const { aPayloadObject } = require('korimsoft-slizz')` (Node 22 or newer can `require()` ES modules).
 - **Bundlers** (Vite, webpack, esbuild, Metro): import it as above. Unused functions are left out of the app's bundle.
 - **Browser without a bundler**: slizz's own files load directly (`<script type="module">`), with an import map for `korimsoft-tyfun` and `@reduxjs/toolkit`. Redux Toolkit itself is made for bundlers: its dependencies need import map entries too, and Immer reads `process.env`, which a page has to define. A bundler is the easier way.
-- **Jest in your project**: Jest runs CommonJS and doesn't compile `node_modules` by default, so it can't load slizz or tyfun from there. Use the transform from tyfun's README for both, with `transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-(slizz|tyfun))']`. slizz's own `jest.config.js` and `jest.esm-to-cjs.js` do the same for tyfun.
+- **Jest in your project**: Jest runs CommonJS and doesn't compile `node_modules` by default, so it can't load slizz or tyfun from there. Use the transform from tyfun's README for both, with `transformIgnorePatterns: ['/node_modules/(?!(\\.pnpm/)?korimsoft-(slizz|tyfun))']`. slizz's own `jest.config.js` does the same for tyfun.
 
 ---
 
@@ -448,7 +448,7 @@ Builds `dist/` with `tsc`.
 pnpm typecheck
 ```
 
-Type checks `src/` without building.
+Type checks `src/` and the tests without building. The tests themselves run without a type check, so run this too.
 
 ```bash
 pnpm test
