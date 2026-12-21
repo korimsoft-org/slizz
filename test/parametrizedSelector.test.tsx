@@ -1,5 +1,5 @@
 import {createSelector} from '@reduxjs/toolkit';
-import {aParametrizedSelectorBuilder, ResultFuncCreator, SelectorCreator, SelectorFn, SelectorFnCreator} from '../src/index.ts';
+import {aParametrizedSelectorBuilder, type ResultFuncCreator, type SelectorCreator, type SelectorFn, type SelectorFnCreator} from '../src/index.ts';
 
 type Book = {
     id: string;
@@ -22,10 +22,11 @@ const givenALibraryState = (overrides: Partial<LibraryState> = {}): LibraryState
     ...overrides,
 });
 
-enum LetterCase {
-    Upper = 'upper',
-    Lower = 'lower',
-}
+const LetterCase = {
+    Upper: 'upper',
+    Lower: 'lower',
+} as const;
+type LetterCase = (typeof LetterCase)[keyof typeof LetterCase];
 
 const selectLibraryName: SelectorFn<LibraryState, string> = state => state.libraryName;
 const selectBooks: SelectorFn<LibraryState, Book[]> = state => state.books;

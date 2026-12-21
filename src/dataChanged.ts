@@ -1,6 +1,6 @@
-import {isNil, ObjectWithId} from 'korimsoft-tyfun';
-import {SliceState} from './sliceState.ts';
-import {PayloadAction} from '@reduxjs/toolkit';
+import {isNil, type ObjectWithId} from 'korimsoft-tyfun';
+import type {SliceState} from './sliceState.ts';
+import type {PayloadAction} from '@reduxjs/toolkit';
 
 export function dataChanged<T extends ObjectWithId>(state: SliceState<T>, action: PayloadAction<T>): SliceState<T> {
     const item = action.payload as T;

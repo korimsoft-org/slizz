@@ -29,6 +29,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm run --if-present build
+      - run: pnpm run typecheck
       - run: pnpm test
 
       # npm's dry run refuses a version that is already on npm, and package.json on main holds

@@ -1,7 +1,7 @@
-import {SliceState} from '../src/index.ts';
-import {ObjectMap} from 'korimsoft-tyfun';
+import type {SliceState} from '../src/index.ts';
+import type {ObjectMap} from 'korimsoft-tyfun';
 import {dataChanged} from '../src/dataChanged.ts';
-import {PayloadAction} from '@reduxjs/toolkit';
+import type {PayloadAction} from '@reduxjs/toolkit';
 
 describe('A dataChanged reducer', () => {
     it('Should insert an item that does not exist', () =>{

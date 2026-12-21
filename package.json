@@ -9,7 +9,7 @@
   ],
   "scripts": {
     "build": "node -e \"require('node:fs').rmSync('dist', {recursive: true, force: true})\" && tsc",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"
@@ -33,7 +33,7 @@
     "React",
     "JavaScript"
   ],
-  "author": "Korimsoft [Tomáš Korima]",
+  "author": "Korimsoft [Tom\u00e1\u0161 Korima]",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -45,10 +45,11 @@
   },
   "devDependencies": {
     "@jest/globals": "^30.5.2",
+    "@swc/core": "^1.16.32",
+    "@swc/jest": "^0.2.39",
     "@types/jest": "^30.0.0",
     "jest": "^30.5.2",
-    "ts-jest": "^29.2.3",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.22.0",
   "bugs": {
