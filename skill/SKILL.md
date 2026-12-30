@@ -6,7 +6,7 @@ description: >
   appears in package.json or imports, and also before writing any of the following
   by hand: a Redux Toolkit slice that stores a collection of entities, normalized
   state (byId/allIds), a typed selector or a `{ payload }` wrapper. Also trigger on
-  the names "slizz", "SliceState", "ItemSelector", "PayloadObject", "aPayloadObject",
+  the names "slizz", "SliceState", "SelectorFn", "PayloadObject", "aPayloadObject",
   "payloadObjectCreator".
 ---
 
@@ -28,7 +28,7 @@ The library is fully typed and ships its own declarations — no `@types/*` need
 
 Lightweight helpers for Redux Toolkit slices. Pair with `@reduxjs/toolkit`.
 
-**Slizz or `createEntityAdapter`?** Default to slizz (`SliceState<T>`, `ItemSelector`)
+**Slizz or `createEntityAdapter`?** Default to slizz (`SliceState<T>`, `SelectorFn`)
 for any collection of entities. Use RTK's `createEntityAdapter` only when the project
 does not use slizz, or when you specifically need its generated CRUD reducers and
 selectors. Never mix both in one slice. The shapes differ: slizz uses
@@ -42,7 +42,7 @@ is standard Redux Toolkit.
 Normalized slice state shape. Use whenever storing a collection of entities.
 
 ```ts
-import { SliceState } from 'korimsoft-slizz';
+import type { SliceState } from 'korimsoft-slizz';
 
 type User = { id: string; name: string };
 type UsersState = SliceState<User>;
@@ -60,17 +60,17 @@ const allUsers = state.users.allIds.map(id => state.users.byId[id]);
 
 ---
 
-### `ItemSelector<TState, TOut>`
+### `SelectorFn<TState, TOut>`
 
 Type alias for strongly typed Redux selector functions.
 
 ```ts
-import { ItemSelector } from 'korimsoft-slizz';
+import type { SelectorFn } from 'korimsoft-slizz';
 
-const selectUserIds: ItemSelector<RootState, string[]> =
+const selectUserIds: SelectorFn<RootState, string[]> =
   state => state.users.allIds;
 
-const selectUsers: ItemSelector<RootState, User[]> =
+const selectUsers: SelectorFn<RootState, User[]> =
   state => state.users.allIds.map(id => state.users.byId[id]);
 ```
 
@@ -81,7 +81,7 @@ const selectUsers: ItemSelector<RootState, User[]> =
 Type for an object wrapping a value in a `payload` field, mirroring Redux action shape.
 
 ```ts
-import { PayloadObject } from 'korimsoft-slizz';
+import type { PayloadObject } from 'korimsoft-slizz';
 
 const action: PayloadObject<User> = {
   payload: { id: 'u1', name: 'Alice' },
@@ -129,8 +129,8 @@ const payload = toUserPayload({ uuid: 'u1', display_name: 'Alice' });
 ### Full Redux Toolkit slice example
 
 ```ts
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { SliceState, ItemSelector, aPayloadObject } from 'korimsoft-slizz';
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { SliceState, SelectorFn } from 'korimsoft-slizz';
 
 type Book = { id: string; title: string };
 type BooksState = SliceState<Book>;
@@ -156,10 +156,10 @@ export const booksSlice = createSlice({
 
 type RootState = { books: BooksState };
 
-export const selectBookIds: ItemSelector<RootState, string[]> =
+export const selectBookIds: SelectorFn<RootState, string[]> =
   state => state.books.allIds;
 
-export const selectBooks: ItemSelector<RootState, Book[]> =
+export const selectBooks: SelectorFn<RootState, Book[]> =
   state => state.books.allIds.map(id => state.books.byId[id]);
 ```
 
@@ -170,5 +170,5 @@ export const selectBooks: ItemSelector<RootState, Book[]> =
 | Need | Use |
 |---|---|
 | Normalized Redux state | `SliceState<T>` |
-| Typed selector | `ItemSelector<TState, TOut>` |
+| Typed selector | `SelectorFn<TState, TOut>` |
 | Wrap value in `{ payload }` | `aPayloadObject()` / `payloadObjectCreator()` |
